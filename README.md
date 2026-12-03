@@ -38,7 +38,7 @@ flowchart LR
 |---|---|---|
 | 🌗 | Three looks | Light, dark and OLED (a pure black dark mode that suits phone screens). |
 | 🧊 | Frosted glass | An effect for floating bars and panels. You can switch it off for a plain, solid look. |
-| 🧩 | Ready classes | Buttons, solid panels, glass panels and muted text. |
+| 🧩 | Ready components | Buttons, cards, text inputs, switches, badges/chips, list rows and top bar (`components/components.css`, preview in `demo/index.html`). |
 | 👓 | Strong contrast | In light mode, text is easy to read. |
 | 📦 | Nothing to install | Needs no build step, no package install and no internet link. |
 
@@ -85,7 +85,7 @@ These are the real token colours from `tokens/tokens.css`.
 ## 🚧 Current status
 
 > [!NOTE]
-> Early version (v0.1): the style file and the design rules are ready. Ready-made components are planned, but not built yet; a contrast checker is available (`node check/contrast.mjs`).
+> Early version (v0.1): tokens (`tokens/tokens.css`), design rules (`docs/DESIGN-RULES.md`), ready-made components (`components/components.css`), a demo page (`demo/index.html`) and a contrast checker (`node check/contrast.mjs`) are available.
 
 ## 📚 Need more detail?
 

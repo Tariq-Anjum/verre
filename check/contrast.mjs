@@ -106,6 +106,12 @@ function pairsFor(t) {
     // --vr-surface (inside edge) and --vr-bg (outside edge)
     ['--vr-border', '--vr-surface', UI, { fgOver: '--vr-surface' }],
     ['--vr-border', '--vr-bg', UI, { fgOver: '--vr-surface' }],
+    ['--vr-text', '--vr-surface', TEXT],
+    ['--vr-text-muted', '--vr-surface', t === 'light' ? 9 : TEXT],
+    ['--vr-primary', '--vr-surface', TEXT],
+    ['--vr-danger', '--vr-surface', TEXT],
+    ['--vr-success', '--vr-surface', TEXT],
+    ['--vr-warning', '--vr-surface', TEXT],
     ['--vr-text', '--vr-glass-bg', TEXT, { composite: '--vr-bg' }],
     ['--vr-text', '--vr-glass-bg-strong', TEXT, { composite: '--vr-bg' }],
     ['--vr-glass-border', '--vr-glass-bg', UI, { composite: '--vr-bg', info: true }],
@@ -113,9 +119,6 @@ function pairsFor(t) {
   if (t === 'light') {
     // owner rule (README/DESIGN-RULES): light text 17:1 on bg, muted >= 9:1 — stricter than AA
     rows[0][2] = 17; rows[1][2] = 9;
-    rows.push(['--vr-text', '--vr-surface', TEXT], ['--vr-text-muted', '--vr-surface', 9],
-      ['--vr-primary', '--vr-surface', TEXT], ['--vr-danger', '--vr-surface', TEXT],
-      ['--vr-success', '--vr-surface', TEXT], ['--vr-warning', '--vr-surface', TEXT]);
   }
   return rows;
 }

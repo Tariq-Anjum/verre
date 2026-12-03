@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>verre — components demo</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../components/components.css">
+  <style>
+    body{
+      margin:0;
+      background:var(--vr-bg);
+      color:var(--vr-text);
+      font:var(--vr-fw-body) var(--vr-fs-md)/var(--vr-lh) var(--vr-font);
+    }
+    .demo-main{
+      max-width:760px;
+      margin:0 auto;
+      padding:var(--vr-s4);
+      display:flex;
+      flex-direction:column;
+      gap:var(--vr-s5);
+    }
+    .demo-section{
+      display:flex;
+      flex-direction:column;
+      gap:var(--vr-s3);
+    }
+    .demo-heading{
+      margin:0;
+      font:var(--vr-fw-strong) var(--vr-fs-lg)/var(--vr-lh) var(--vr-font);
+      color:var(--vr-text);
+    }
+    .demo-cluster{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:var(--vr-s3);
+    }
+    .demo-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:var(--vr-s4);
+    }
+    .demo-glass-stage{
+      padding:var(--vr-s4);
+      border-radius:var(--vr-r-lg);
+      background:repeating-linear-gradient(
+        135deg,
+        var(--vr-surface-2) 0 var(--vr-s4),
+        var(--vr-bg) var(--vr-s4) var(--vr-s6)
+      );
+      border:1px solid var(--vr-border);
+    }
+  </style>
+</head>
+<body>
+  <header class="vr-topbar">
+    <h1 class="vr-topbar__title">verre components</h1>
+    <div class="vr-topbar__actions" role="group" aria-label="Theme switcher">
+      <button type="button" class="vr-chip" data-set-theme="light" aria-pressed="true">Light</button>
+      <button type="button" class="vr-chip" data-set-theme="dark" aria-pressed="false">Dark</button>
+      <button type="button" class="vr-chip" data-set-theme="oled" aria-pressed="false">OLED</button>
+      <button type="button" class="vr-chip" id="solid-toggle" aria-pressed="false">Solid (glass off)</button>
+    </div>
+  </header>
+
+  <main class="demo-main">
+    <section class="demo-section" aria-labelledby="sec-buttons">
+      <h2 class="demo-heading" id="sec-buttons">Buttons</h2>
+      <div class="demo-cluster">
+        <button type="button" class="vr-btn">Save backup</button>
+        <button type="button" class="vr-btn vr-btn--secondary">Export file</button>
+        <button type="button" class="vr-btn vr-btn--quiet">Cancel</button>
+        <button type="button" class="vr-btn" disabled>Disabled</button>
+        <button type="button" class="vr-btn vr-btn--secondary" disabled>Disabled secondary</button>
+      </div>
+    </section>
+
+    <section class="demo-section" aria-labelledby="sec-cards">
+      <h2 class="demo-heading" id="sec-cards">Cards</h2>
+      <div class="demo-grid">
+        <article class="vr-card">
+          <h3 class="vr-card__title">Surface card</h3>
+          <p class="vr-text" style="margin:0">Solid surface panel for settings, forms, and reading text.</p>
+          <div><button type="button" class="vr-btn vr-btn--secondary">Open settings</button></div>
+        </article>
+        <div class="demo-glass-stage">
+          <article class="vr-card vr-card--glass">
+            <h3 class="vr-card__title">Glass card</h3>
+            <p class="vr-text" style="margin:0">Floating panel for sheets or chrome; falls back to solid when glass is off.</p>
+            <div><button type="button" class="vr-btn">Confirm</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section" aria-labelledby="sec-inputs">
+      <h2 class="demo-heading" id="sec-inputs">Text input, label, and error text</h2>
+      <div class="vr-card">
+        <div class="vr-field">
+          <label class="vr-label" for="device-name">Device name</label>
+          <input class="vr-input" id="device-name" type="text" placeholder="Living room display" value="Pocket terminal">
+        </div>
+        <div class="vr-field">
+          <label class="vr-label" for="sync-port">Sync port</label>
+          <input class="vr-input" id="sync-port" type="text" value="abc" aria-invalid="true" aria-describedby="sync-port-error">
+          <p class="vr-error" id="sync-port-error">Error: enter a port number between 1024 and 65535.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section" aria-labelledby="sec-switches">
+      <h2 class="demo-heading" id="sec-switches">Switch / toggle</h2>
+      <div class="vr-card">
+        <label class="vr-switch">
+          <input class="vr-switch__input" type="checkbox" role="switch" checked>
+          <span class="vr-switch__track" aria-hidden="true"></span>
+          <span class="vr-switch__label">Auto-sync over Wi-Fi</span>
+        </label>
+        <label class="vr-switch">
+          <input class="vr-switch__input" type="checkbox" role="switch">
+          <span class="vr-switch__track" aria-hidden="true"></span>
+          <span class="vr-switch__label">Require confirmation before delete</span>
+        </label>
+        <label class="vr-switch">
+          <input class="vr-switch__input" type="checkbox" role="switch" disabled>
+          <span class="vr-switch__track" aria-hidden="true"></span>
+          <span class="vr-switch__label">Disabled option</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="demo-section" aria-labelledby="sec-badges">
+      <h2 class="demo-heading" id="sec-badges">Badges and chips</h2>
+      <div class="demo-cluster">
+        <span class="vr-badge">Neutral</span>
+        <span class="vr-badge vr-badge--primary">Selected</span>
+        <span class="vr-badge vr-badge--success">Synced</span>
+        <span class="vr-badge vr-badge--warning">Low battery</span>
+        <span class="vr-badge vr-badge--danger">Failed</span>
+        <button type="button" class="vr-chip" id="filter-chip" aria-pressed="false">Filter: unread</button>
+      </div>
+    </section>
+
+    <section class="demo-section" aria-labelledby="sec-list">
+      <h2 class="demo-heading" id="sec-list">List rows</h2>
+      <ul class="vr-list">
+        <li class="vr-row">
+          <div class="vr-row__main">
+            <span class="vr-row__title">SMS backup completed</span>
+            <span class="vr-row__meta">1,240 messages verified on local storage.</span>
+          </div>
+          <div class="vr-row__end">
+            <span class="vr-badge vr-badge--success">Done</span>
+          </div>
+        </li>
+        <li class="vr-row">
+          <div class="vr-row__main">
+            <span class="vr-row__title">Delivery alert from Parcel Locker #402</span>
+            <span class="vr-row__meta">Your package arrived at the Main Street station and will be held until Friday at 18:00 local time.</span>
+          </div>
+          <div class="vr-row__end">
+            <span class="vr-badge vr-badge--warning">Action</span>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="vr-row">
+            <span class="vr-row__main">
+              <span class="vr-row__title">Inspect contrast report</span>
+              <span class="vr-row__meta">Interactive row button with 48px minimum target height</span>
+            </span>
+            <span class="vr-row__end">
+              <span class="vr-badge">Open</span>
+            </span>
+          </button>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const themeBtns = document.querySelectorAll('[data-set-theme]');
+    const solidBtn = document.getElementById('solid-toggle');
+    const filterChip = document.getElementById('filter-chip');
+
+    for (const btn of themeBtns) {
+      btn.addEventListener('click', () => {
+        root.dataset.theme = btn.dataset.setTheme;
+        for (const b of themeBtns) b.setAttribute('aria-pressed', String(b === btn));
+      });
+    }
+
+    solidBtn.addEventListener('click', () => {
+      const isOff = root.dataset.glass === 'off';
+      if (isOff) delete root.dataset.glass;
+      else root.dataset.glass = 'off';
+      solidBtn.setAttribute('aria-pressed', String(!isOff));
+    });
+
+    filterChip.addEventListener('click', () => {
+      const pressed = filterChip.getAttribute('aria-pressed') === 'true';
+      filterChip.setAttribute('aria-pressed', String(!pressed));
+    });
+  </script>
+</body>
+</html>

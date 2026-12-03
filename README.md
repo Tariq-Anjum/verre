@@ -1,47 +1,111 @@
-# verre
+<div align="center">
 
-Small, free, open-source UI kit for AI-Tools apps (Snipt, Falak Console, future Tauri/Android apps).
-Plain CSS custom properties plus a few copy-paste components. No build step, no npm package, no CDN.
+<img src="docs/assets/banner.svg" alt="verre banner" width="720">
 
-- License: MIT (see LICENSE). Third-party ideas and the few values adapted from them: see NOTICE.md.
-- Location: /mnt/MD/AI-tools/verre/ (own git repo, local-only until the owner approves a push).
-- Why a new kit: daisyUI needs Tailwind and has no glass; opensourceui is React+Next.js+Tailwind v4
-  (heavy); taste-skill and ui-ux-pro-max are agent rules, not tokens. We want tokens that work in
-  a Tauri WebView on a phone, with a hard contrast rule for light mode.
+# 🪟 verre
 
-## Layout
+**A small, free set of colours, shapes and spacing that makes apps look neat and easy to read.**
 
+![Status](https://img.shields.io/badge/status-early%20v0.1-orange?style=for-the-badge)
+![CSS](https://img.shields.io/badge/CSS-no%20build-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![Themes](https://img.shields.io/badge/themes-light%20%7C%20dark%20%7C%20OLED-8AB4FF?style=for-the-badge)
+![License](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)
+
+</div>
+
+## 🔎 What is this?
+
+Verre is a single style file (CSS). It holds ready-made "design tokens". A token is just a named value, like a colour or a size, that you reuse everywhere so your app looks consistent.
+
+It also has simple rules for good design, such as readable text and a soft frosted-glass look.
+
+```mermaid
+flowchart LR
+  A["tokens.css"] --> B["Link it in your page"]
+  B --> C["Pick a look: light, dark or oled"]
+  C --> D["Use classes like vr-glass"]
+  D --> E["A neat, readable app"]
 ```
-verre/
-  README.md  LICENSE  NOTICE.md
-  tokens/tokens.css          themes + glass tokens + .vr-* primitives (one file, <= 8 KB)
-  docs/DESIGN-RULES.md       taste rules + contrast table + glass rules (agents read this first)
-  components/                later: one .html snippet per component (tab bar, sheet, toast, list row)
-  check/contrast.mjs         later: ~40-line Node script, computes WCAG ratios for every token pair
-```
 
-## Use
+## 👥 Who is it for?
+
+- People building a small app or web page who want it to look tidy without extra tools.
+- Helpers (people or AI agents) who need clear design rules to follow.
+
+## ✨ What can it do?
+
+| | Feature | What it means |
+|---|---|---|
+| 🌗 | Three looks | Light, dark and OLED (a pure black dark mode that suits phone screens). |
+| 🧊 | Frosted glass | An effect for floating bars and panels. You can switch it off for a plain, solid look. |
+| 🧩 | Ready classes | Buttons, solid panels, glass panels and muted text. |
+| 👓 | Strong contrast | In light mode, text is easy to read. |
+| 📦 | Nothing to install | Needs no build step, no package install and no internet link. |
+
+### 🎨 The colours
+
+These are the real token colours from `tokens/tokens.css`.
+
+| Token | Light | Dark | OLED |
+|---|---|---|---|
+| Background (`--vr-bg`) | ![#F4F6FA](https://img.shields.io/badge/%20%20%20%20%20-F4F6FA-F4F6FA?style=flat-square) `#F4F6FA` | ![#0B1020](https://img.shields.io/badge/%20%20%20%20%20-0B1020-0B1020?style=flat-square) `#0B1020` | ![#000000](https://img.shields.io/badge/%20%20%20%20%20-000000-000000?style=flat-square) `#000000` |
+| Surface (`--vr-surface`) | ![#FFFFFF](https://img.shields.io/badge/%20%20%20%20%20-FFFFFF-FFFFFF?style=flat-square) `#FFFFFF` | ![#161C30](https://img.shields.io/badge/%20%20%20%20%20-161C30-161C30?style=flat-square) `#161C30` | ![#0A0C14](https://img.shields.io/badge/%20%20%20%20%20-0A0C14-0A0C14?style=flat-square) `#0A0C14` |
+| Text (`--vr-text`) | ![#0B1220](https://img.shields.io/badge/%20%20%20%20%20-0B1220-0B1220?style=flat-square) `#0B1220` | ![#F1F5F9](https://img.shields.io/badge/%20%20%20%20%20-F1F5F9-F1F5F9?style=flat-square) `#F1F5F9` | ![#FFFFFF](https://img.shields.io/badge/%20%20%20%20%20-FFFFFF-FFFFFF?style=flat-square) `#FFFFFF` |
+| Muted text (`--vr-text-muted`) | ![#334155](https://img.shields.io/badge/%20%20%20%20%20-334155-334155?style=flat-square) `#334155` | ![#CBD5E1](https://img.shields.io/badge/%20%20%20%20%20-CBD5E1-CBD5E1?style=flat-square) `#CBD5E1` | ![#A8B3C7](https://img.shields.io/badge/%20%20%20%20%20-A8B3C7-A8B3C7?style=flat-square) `#A8B3C7` |
+| Primary (`--vr-primary`) | ![#1D4ED8](https://img.shields.io/badge/%20%20%20%20%20-1D4ED8-1D4ED8?style=flat-square) `#1D4ED8` | ![#8AB4FF](https://img.shields.io/badge/%20%20%20%20%20-8AB4FF-8AB4FF?style=flat-square) `#8AB4FF` | ![#8AB4FF](https://img.shields.io/badge/%20%20%20%20%20-8AB4FF-8AB4FF?style=flat-square) `#8AB4FF` |
+| Danger (`--vr-danger`) | ![#B91C1C](https://img.shields.io/badge/%20%20%20%20%20-B91C1C-B91C1C?style=flat-square) `#B91C1C` | ![#FF8A8A](https://img.shields.io/badge/%20%20%20%20%20-FF8A8A-FF8A8A?style=flat-square) `#FF8A8A` | ![#FF8A8A](https://img.shields.io/badge/%20%20%20%20%20-FF8A8A-FF8A8A?style=flat-square) `#FF8A8A` |
+| Success (`--vr-success`) | ![#15803D](https://img.shields.io/badge/%20%20%20%20%20-15803D-15803D?style=flat-square) `#15803D` | ![#4ADE80](https://img.shields.io/badge/%20%20%20%20%20-4ADE80-4ADE80?style=flat-square) `#4ADE80` | ![#4ADE80](https://img.shields.io/badge/%20%20%20%20%20-4ADE80-4ADE80?style=flat-square) `#4ADE80` |
+| Warning (`--vr-warning`) | ![#92400E](https://img.shields.io/badge/%20%20%20%20%20-92400E-92400E?style=flat-square) `#92400E` | ![#FBBF24](https://img.shields.io/badge/%20%20%20%20%20-FBBF24-FBBF24?style=flat-square) `#FBBF24` | ![#FBBF24](https://img.shields.io/badge/%20%20%20%20%20-FBBF24-FBBF24?style=flat-square) `#FBBF24` |
+
+## 🚀 How to start
+
+1. Copy the file `tokens/tokens.css` into your project.
+2. Link it in your page:
 
 ```html
-<link rel="stylesheet" href="verre/tokens/tokens.css">
-<html data-theme="light">            <!-- light | dark | oled ; add data-glass="off" for crisp solid -->
-<nav class="vr-glass">...</nav>      <!-- glass only on chrome -->
-<ul class="vr-surface">...</ul>      <!-- lists and reading text are solid -->
+<link rel="stylesheet" href="tokens/tokens.css">
 ```
 
-Tauri: copy tokens.css into the app's src/ at build time (do not link across repos at runtime).
-Android WebView: same file; the app also sets data-glass="off" when battery saver is on.
+3. Pick a look on your page tag. Use `light`, `dark` or `oled`. Add `data-glass="off"` for a solid look with no glass:
 
-## Rules in one breath
+```html
+<html data-theme="light">
+```
 
-1. Light mode text is dark and bold: --vr-text on --vr-bg is 17:1, body weight 500, muted text >= 9:1.
-2. Glass is for floating chrome only. Never behind long text, never per list row, at most 3 layers.
-3. Every glass surface must have its solid fallback (reduced transparency, no backdrop-filter, battery saver).
-4. 0 FPS when idle: transitions only, no infinite animations.
-5. Touch targets >= 48px, visible focus ring, no information by colour alone.
+4. Use the ready classes:
 
-## Roadmap (only when needed)
+```html
+<nav class="vr-glass">...</nav>
+<ul class="vr-surface">...</ul>
+```
 
-v0.1 tokens + rules (this). v0.2 five components + contrast script. v0.3 Snipt adopts it behind
-data-theme (its current Crisp Solid / Liquid Glass / OLED modes map 1:1 to solid / light-dark / oled).
-Anything bigger needs a measured reason (see AI-tools "no complexity for unmeasured savings").
+> [!TIP]
+> Use glass only for bars that float over content. Keep lists and reading text solid.
+
+## 🚧 Current status
+
+> [!NOTE]
+> Early version (v0.1): the style file and the design rules are ready. Ready-made components and a contrast-checking script are planned, but not built yet.
+
+## 📚 Need more detail?
+
+- Design rules: [docs/DESIGN-RULES.md](docs/DESIGN-RULES.md)
+- Credits for ideas and values taken from other projects: [NOTICE.md](NOTICE.md)
+
+## 📄 License
+
+MIT. See [LICENSE](LICENSE).
+
+<details>
+<summary><b>🛠️ For developers</b></summary>
+
+- Plain CSS custom properties (`--vr-*`), no Tailwind, no npm package, no CDN.
+- Works in a Tauri WebView and Android WebView. Copy `tokens.css` into the app at build time instead of linking across repositories. On Android, the app can set `data-glass="off"` when battery saver is on.
+- Rules in short:
+  1. Light mode text is dark and bold: text on background is 17:1, body weight 500, muted text at least 9:1.
+  2. Glass is for floating bars only. Never behind long text, never per list row, at most 3 layers.
+  3. Every glass surface needs a solid fallback.
+  4. No animation while idle: transitions only.
+  5. Touch targets at least 48px, a visible focus ring, no meaning by colour alone.
+
+</details>

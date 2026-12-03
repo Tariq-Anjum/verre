@@ -85,7 +85,7 @@ These are the real token colours from `tokens/tokens.css`.
 ## 🚧 Current status
 
 > [!NOTE]
-> Early version (v0.1): the style file and the design rules are ready. Ready-made components and a contrast-checking script are planned, but not built yet.
+> Early version (v0.1): the style file and the design rules are ready. Ready-made components are planned, but not built yet; a contrast checker is available (`node check/contrast.mjs`).
 
 ## 📚 Need more detail?
 
@@ -101,6 +101,7 @@ MIT. See [LICENSE](LICENSE).
 
 - Plain CSS custom properties (`--vr-*`), no Tailwind, no npm package, no CDN.
 - Works in a Tauri WebView and Android WebView. Copy `tokens.css` into the app at build time instead of linking across repositories. On Android, the app can set `data-glass="off"` when battery saver is on.
+- Check contrast: `node check/contrast.mjs` — needs only Node; prints a ratio table per theme (light, dark, oled, solid) and exits 1 if any required pair fails.
 - Rules in short:
   1. Light mode text is dark and bold: text on background is 17:1, body weight 500, muted text at least 9:1.
   2. Glass is for floating bars only. Never behind long text, never per list row, at most 3 layers.

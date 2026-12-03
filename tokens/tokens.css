@@ -24,7 +24,7 @@
   --vr-text:#0B1220;         --vr-text-muted:#334155;   /* 17.3:1 / 9.6:1 on bg */
   --vr-primary:#1D4ED8;      --vr-on-primary:#FFFFFF;   /* 6.7:1 */
   --vr-danger:#B91C1C;       --vr-success:#15803D;      --vr-warning:#92400E; /* all >= 5:1 on white */
-  --vr-border:rgba(15,23,42,.28);                       /* >= 3:1 non-text (WCAG 1.4.11) */
+  --vr-border:rgba(15,23,42,.49);                       /* >= 3:1 non-text (WCAG 1.4.11) */
   --vr-focus-ring:#1D4ED8;
   /* glass: high opacity in light mode so dark text keeps contrast on any backdrop */
   --vr-glass-bg:rgba(255,255,255,.80);
@@ -42,7 +42,7 @@
   --vr-text:#F1F5F9;         --vr-text-muted:#CBD5E1;   /* 17.3:1 / 12.8:1 */
   --vr-primary:#8AB4FF;      --vr-on-primary:#0B1020;   /* 9.1:1 */
   --vr-danger:#FF8A8A;       --vr-success:#4ADE80;      --vr-warning:#FBBF24;
-  --vr-border:rgba(241,245,249,.34);
+  --vr-border:rgba(241,245,249,.36);
   --vr-focus-ring:#8AB4FF;
   --vr-glass-bg:rgba(22,28,48,.66);
   --vr-glass-bg-strong:rgba(22,28,48,.88);
@@ -82,7 +82,7 @@
     --vr-bg:#0B1020; --vr-surface:#161C30; --vr-surface-2:#222A44;
     --vr-text:#F1F5F9; --vr-text-muted:#CBD5E1; --vr-primary:#8AB4FF; --vr-on-primary:#0B1020;
     --vr-danger:#FF8A8A; --vr-success:#4ADE80; --vr-warning:#FBBF24;
-    --vr-border:rgba(241,245,249,.34); --vr-focus-ring:#8AB4FF;
+    --vr-border:rgba(241,245,249,.36); --vr-focus-ring:#8AB4FF;
     --vr-glass-bg:rgba(22,28,48,.66); --vr-glass-bg-strong:rgba(22,28,48,.88);
     --vr-glass-border:rgba(255,255,255,.18); --vr-glass-highlight:inset 0 1px 0 rgba(255,255,255,.22);
     --vr-glass-shadow:0 8px 24px rgba(0,0,0,.5);

@@ -1,6 +1,6 @@
 # verre design rules (taste + accessibility)
 
-Agents building UI for AI-Tools apps read this file, then tokens/tokens.css. Short on purpose.
+Agents building UI for AI-Tools apps read this file, then tokens/tokens.css. Short on purpose. For televisions also read TV-RULES.md.
 
 ## 1. Taste rules (adapted from taste-skill, ui-ux-pro-max, opensourceui; wording is ours)
 

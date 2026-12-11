@@ -90,6 +90,7 @@ These are the real token colours from `tokens/tokens.css`.
 ## 📚 Need more detail?
 
 - Design rules: [docs/DESIGN-RULES.md](docs/DESIGN-RULES.md)
+- Television rules (from LiQuiD): [docs/TV-RULES.md](docs/TV-RULES.md)
 - Credits for ideas and values taken from other projects: [NOTICE.md](NOTICE.md)
 
 ## 📄 License

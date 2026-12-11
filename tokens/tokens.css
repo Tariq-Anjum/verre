@@ -27,7 +27,7 @@
   --vr-border:rgba(15,23,42,.49);                       /* >= 3:1 non-text (WCAG 1.4.11) */
   --vr-focus-ring:#1D4ED8;
   /* glass: high opacity in light mode so dark text keeps contrast on any backdrop */
-  --vr-glass-bg:rgba(255,255,255,.80);
+  --vr-glass-bg:rgba(255,255,255,.83);
   --vr-glass-bg-strong:rgba(255,255,255,.92);
   --vr-glass-border:rgba(15,23,42,.18);
   --vr-glass-highlight:inset 0 1px 0 rgba(255,255,255,.9);   /* specular top edge */
@@ -44,7 +44,7 @@
   --vr-danger:#FF8A8A;       --vr-success:#4ADE80;      --vr-warning:#FBBF24;
   --vr-border:rgba(241,245,249,.36);
   --vr-focus-ring:#8AB4FF;
-  --vr-glass-bg:rgba(22,28,48,.66);
+  --vr-glass-bg:rgba(22,28,48,.82);
   --vr-glass-bg-strong:rgba(22,28,48,.88);
   --vr-glass-border:rgba(255,255,255,.18);
   --vr-glass-highlight:inset 0 1px 0 rgba(255,255,255,.22);
@@ -64,15 +64,8 @@
   --vr-glass-bg-strong:rgba(10,12,20,.94);
   --vr-glass-border:rgba(255,255,255,.16);
   --vr-glass-highlight:inset 0 1px 0 rgba(255,255,255,.14);
-  --vr-glass-shadow:none;
+  --vr-glass-shadow:0 0 0 transparent;
   --vr-glass-blur:8px;
-}
-
-/* ---------- SOLID: crisp, no blur, no transparency (also the fallback) ---------- */
-[data-glass="off"]{
-  --vr-glass-bg:var(--vr-surface);  --vr-glass-bg-strong:var(--vr-surface);
-  --vr-glass-blur:0px;  --vr-glass-saturate:1;  --vr-glass-shadow:none;
-  --vr-glass-border:var(--vr-border);  --vr-glass-highlight:none;
 }
 
 /* auto theme when the page sets no data-theme (keeps the light default for unknown) */
@@ -83,10 +76,19 @@
     --vr-text:#F1F5F9; --vr-text-muted:#CBD5E1; --vr-primary:#8AB4FF; --vr-on-primary:#0B1020;
     --vr-danger:#FF8A8A; --vr-success:#4ADE80; --vr-warning:#FBBF24;
     --vr-border:rgba(241,245,249,.36); --vr-focus-ring:#8AB4FF;
-    --vr-glass-bg:rgba(22,28,48,.66); --vr-glass-bg-strong:rgba(22,28,48,.88);
+    --vr-glass-bg:rgba(22,28,48,.82); --vr-glass-bg-strong:rgba(22,28,48,.88);
     --vr-glass-border:rgba(255,255,255,.18); --vr-glass-highlight:inset 0 1px 0 rgba(255,255,255,.22);
     --vr-glass-shadow:0 8px 24px rgba(0,0,0,.5);
   }
+}
+
+/* ---------- SOLID: crisp, no blur, no transparency (also the fallback) ----------
+   After the auto-dark block and with :root, so it also wins there. Empty shadows are transparent, not "none":
+   "inset ..., none" is invalid CSS and drops the whole box-shadow. */
+:root[data-glass="off"],[data-glass="off"]{
+  --vr-glass-bg:var(--vr-surface);  --vr-glass-bg-strong:var(--vr-surface);
+  --vr-glass-blur:0px;  --vr-glass-saturate:1;  --vr-glass-shadow:0 0 0 transparent;
+  --vr-glass-border:var(--vr-border);  --vr-glass-highlight:inset 0 0 0 transparent;
 }
 
 /* ---------- Components (glass only on chrome: nav, dock, sheet, toast; never on rows) ---------- */
@@ -113,7 +115,7 @@
 
 /* ---------- Mandatory fallbacks ---------- */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .vr-glass{background:var(--vr-glass-bg-strong)}
+  .vr-glass{background:var(--vr-surface)}
 }
 @media (prefers-reduced-transparency:reduce){
   .vr-glass{background:var(--vr-surface);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:var(--vr-border)}

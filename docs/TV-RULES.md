@@ -15,8 +15,9 @@ A TV home screen has a still picture behind it, so blur it once:
 
 ## Looks (let the user choose; one setting, five values)
 - **Auto**: frosted over a still picture, clear over a moving one. A blurred still stands out against live video.
-- **Frosted**: the recipe above. **Clear**: no ink and no shadow, only the sheen and a bright edge; menus keep a little
-  ink (the text-sheet amount) so their text stays readable. **Black**: solid black with a faint edge, for OLED screens.
+- **Frosted**: the recipe above. **Clear**: no ink and no shadow on tiles, only the sheen and a bright edge. Panes with
+  text (menus, sheets) still need ink of at least 58% (#0B1020), or white text drops below 4.5:1 over a white picture
+  or video frame; LiQuiD uses 60%. **Black**: solid black with a faint edge, for OLED screens.
 - **Wallpaper colour**: the picture's main colour (hue averaged, weighted by saturation x value), darkened until
   white text passes 4.5:1, saturation at most 65%.
 - Focus border: thin glow, colour white, the app's colour, or the wallpaper colour. Same thickness in every look.

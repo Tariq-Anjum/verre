@@ -264,6 +264,9 @@ button.vr-row{
   cursor:pointer;
   text-decoration:none;
 }
+/* The list clips its corners (overflow:hidden), so a row draws its focus ring inside itself. */
+a.vr-row:focus-visible,
+button.vr-row:focus-visible{outline-offset:calc(var(--vr-focus) * -1)}
 .vr-row + .vr-row,
 .vr-list > li + li{
   border-top:1px solid var(--vr-border);
@@ -337,7 +340,7 @@ button.vr-row:hover .vr-row__title{
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .vr-card--glass,
   .vr-topbar{
-    background:var(--vr-glass-bg-strong);
+    background:var(--vr-surface);
   }
 }
 @media (prefers-reduced-transparency:reduce){

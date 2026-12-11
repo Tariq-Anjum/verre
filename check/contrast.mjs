@@ -116,6 +116,11 @@ function pairsFor(t) {
     ['--vr-text', '--vr-glass-bg-strong', TEXT, { composite: '--vr-bg' }],
     ['--vr-glass-border', '--vr-glass-bg', UI, { composite: '--vr-bg', info: true }],
   ];
+  // worst case: glass over an all-black or all-white picture (blur cannot help there)
+  for (const glass of ['--vr-glass-bg', '--vr-glass-bg-strong'])
+    for (const back of ['--x-black', '--x-white'])
+      for (const [fg, needed] of [['--vr-text', TEXT], ['--vr-text-muted', TEXT], ['--vr-primary', TEXT], ['--vr-focus-ring', UI]])
+        rows.push([fg, glass, needed, { composite: back }]);
   if (t === 'light') {
     // owner rule (README/DESIGN-RULES): light text 17:1 on bg, muted >= 9:1 — stricter than AA
     rows[0][2] = 17; rows[1][2] = 9;
@@ -130,7 +135,7 @@ const printRow = (label, r, needed, verdict, detail) =>
   console.log(`  ${label.padEnd(52).slice(0, 70)}${fmtRatio(r)}  ${String(needed).padEnd(6)}${verdict}${detail ? `   [${detail}]` : ''}`);
 
 for (const t of ['light', 'dark', 'oled']) {
-  const vars = { ...globals, ...theme[t].vars };
+  const vars = { ...globals, ...theme[t].vars, '--x-black': '#000000', '--x-white': '#FFFFFF' };
   const bgc = parseColor(resolve('--vr-bg', vars));
   console.log(`\ntheme: ${t}  (${theme[t].sel})`);
   console.log(`  note: translucent glass colours composited over --vr-bg (${bgc ? hex(bgc) : '?'}) before measuring (best-case backdrop; worst-case backdrop not simulated)`);

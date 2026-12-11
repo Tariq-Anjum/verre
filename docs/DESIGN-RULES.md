@@ -25,7 +25,8 @@ On Apple platforms use native glassEffect (see Snipt docs/APPLE-ARCHITECTURE.md)
 1. Glass only on chrome that floats over content: tab bar, dock, sheet, toast, toolbar. Content layers
    (message rows, article text, tables) are solid --vr-surface.
 2. Max 3 blurred layers on screen; never backdrop-filter per list row (jank-budget, APP-VERIFIERS.md).
-3. Light mode glass fill is 80-92% opaque so dark text keeps >= 4.5:1 on any backdrop. Dark can be 66%.
+3. Glass fill is opaque enough that text, muted text and primary keep >= 4.5:1 even over an all-white or all-black
+   picture: light 83-92%, dark 82-88%, OLED 82-94%. `node check/contrast.mjs` checks both worst cases.
 4. Blur 8-14 px; above 16 px costs GPU for no visible gain on phones.
 5. Always ship fallbacks: no backdrop-filter support, prefers-reduced-transparency, prefers-contrast: more,
    Android battery saver (app sets data-glass="off"). Fallback is solid, same layout, same text colours.

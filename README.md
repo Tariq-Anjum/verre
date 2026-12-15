@@ -93,9 +93,15 @@ These are the real token colours from `tokens/tokens.css`.
 - Television rules (from LiQuiD): [docs/TV-RULES.md](docs/TV-RULES.md)
 - Credits for ideas and values taken from other projects: [NOTICE.md](NOTICE.md)
 
+## 💬 Questions, ideas or problems?
+
+[Open an issue](https://github.com/Tariq-Anjum/verre/issues/new/choose): report something that looks wrong, or ask for a new colour, component or rule. Everyone is welcome to do that.
+
+Verre is made and looked after by one person, so only the owner changes the files here. Pull requests are switched off; good ideas from issues are added by the owner, with credit. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## 📄 License
 
-MIT. See [LICENSE](LICENSE).
+MIT: free to use, change and share in your own projects. See [LICENSE](LICENSE).
 
 <details>
 <summary><b>🛠️ For developers</b></summary>

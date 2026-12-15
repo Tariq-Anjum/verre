@@ -1,0 +1,23 @@
+name: Report a problem
+description: Something looks wrong or is hard to read
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you saw and what you expected. A screenshot helps.
+    validations:
+      required: true
+  - type: dropdown
+    id: look
+    attributes:
+      label: Which look?
+      options: [light, dark, oled, glass off, not sure]
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Browser or device
+      placeholder: e.g. Firefox 146 on Linux, Android 16 WebView

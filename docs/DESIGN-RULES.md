@@ -20,11 +20,11 @@ Agents building UI for AI-Tools apps read this file, then tokens/tokens.css. Sho
 
 Apple Liquid Glass is a native compositor material (lensing, refraction); CSS cannot reproduce it.
 Verre therefore ships "glass-like chrome": blur + saturate + tinted fill + hairline border + 1px top highlight.
-On Apple platforms use native glassEffect (see Snipt docs/APPLE-ARCHITECTURE.md); on Android/Linux use verre.
+On Apple platforms use the system's own glass material (SwiftUI glassEffect); on Android, Linux and the web use verre.
 
 1. Glass only on chrome that floats over content: tab bar, dock, sheet, toast, toolbar. Content layers
    (message rows, article text, tables) are solid --vr-surface.
-2. Max 3 blurred layers on screen; never backdrop-filter per list row (jank-budget, APP-VERIFIERS.md).
+2. Max 3 blurred layers on screen; never backdrop-filter per list row (it makes scrolling stutter).
 3. Glass fill is opaque enough that text, muted text and primary keep >= 4.5:1 even over an all-white or all-black
    picture: light 83-92%, dark 82-88%, OLED 82-94%. `node check/contrast.mjs` checks both worst cases.
 4. Blur 8-14 px; above 16 px costs GPU for no visible gain on phones.
@@ -50,7 +50,7 @@ Light mode rule (owner): prefer darker, bolder text. Body weight 500, headings 7
 ## 4. Review checklist (run, do not assume)
 
 - [ ] Light, dark, oled and data-glass="off" screenshots at 360 px and 412 px width, font scale 1.3.
-- [ ] Contrast of every text/background pair measured (check/contrast.mjs once it exists), glass included, over the worst backdrop.
-- [ ] Idle test: app open 10 s, frame counter does not climb (adb dumpsys gfxinfo), see batisseur APP-VERIFIERS.md.
+- [ ] Contrast of every text/background pair measured (`node check/contrast.mjs`), glass included, over the worst backdrop.
+- [ ] Idle test: app open 10 s, frame counter does not climb (adb dumpsys gfxinfo).
 - [ ] Targets >= 48 px; keyboard/Tab order and visible focus; reduced motion honoured.
 - [ ] No external request (fonts, icons, CDN): minimal-permissions verifier.

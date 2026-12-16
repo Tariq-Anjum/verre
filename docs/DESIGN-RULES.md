@@ -54,3 +54,5 @@ Light mode rule (owner): prefer darker, bolder text. Body weight 500, headings 7
 - [ ] Idle test: app open 10 s, frame counter does not climb (adb dumpsys gfxinfo).
 - [ ] Targets >= 48 px; keyboard/Tab order and visible focus; reduced motion honoured.
 - [ ] No external request (fonts, icons, CDN): minimal-permissions verifier.
+
+For dense tool screens (agents, terminals, many live lists) see [WORKBENCH-RULES.md](WORKBENCH-RULES.md).
